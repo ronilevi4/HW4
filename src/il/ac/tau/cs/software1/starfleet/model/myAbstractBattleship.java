@@ -32,5 +32,5 @@ public abstract class myAbstractBattleship extends myAbstractSpaceship{
     public String toString() {
         return super.toString() + "\n"
 			+ "\tWeaponArray=" + getWeapon();
-    
+    }
 }
