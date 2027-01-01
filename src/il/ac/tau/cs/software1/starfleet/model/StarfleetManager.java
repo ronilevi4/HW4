@@ -119,9 +119,23 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
+		Map<Officer, Spaceship> highestRankingOfficers = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			Officer highestRankingOfficer = null;
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officer = (Officer) crewMember;
+					if (highestRankingOfficer == null || officer.getRank().compareTo(highestRankingOfficer.getRank()) > 0) {
+						highestRankingOfficer = officer;
+					}
+				}
+			}
+			if (highestRankingOfficer != null) {
+				highestRankingOfficers.put(highestRankingOfficer, ship);
+			}
 
+		}
+		return highestRankingOfficers;
 	}
 
 	/*
@@ -131,8 +145,29 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCounts = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officer = (Officer) crewMember;
+					OfficerRank rank = officer.getRank();
+					rankCounts.put(rank, rankCounts.getOrDefault(rank, 0) + 1);
+				}
+			}
+		}
+		List <Map.Entry<OfficerRank, Integer>> entries = new ArrayList<>(rankCounts.entrySet());
+		Collections.sort(entries, new Comparator <Map.Entry<OfficerRank, Integer>>() {
+			@Override
+			public int compare(Map.Entry<OfficerRank, Integer> o1, Map.Entry<OfficerRank, Integer> o2) {
+		int res = Integer.compare(o1.getValue(), o2.getValue());
+		if (res != 0) {
+			return res;
+	}
+	return o1.getKey().compareTo(o2.getKey());
+	
+			}
+		});
+		return entries;
 	}
 
 }
