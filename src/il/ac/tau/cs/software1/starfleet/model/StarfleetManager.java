@@ -5,6 +5,10 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 
 
 public class StarfleetManager {
@@ -15,17 +19,38 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> ships = new ArrayList<>(fleet);
+		Collections.sort(ships, new Comparator<Spaceship>() {
+			@Override
+			public int compare(Spaceship ship1, Spaceship ship2) {
+				int firePowerComparison = Integer.compare(ship2.getFirePower(), ship1.getFirePower());
+				if (firePowerComparison != 0) {
+					return firePowerComparison;
+				}
+				int commissionYearComparison = Integer.compare(ship2.getCommissionYear(), ship1.getCommissionYear());
+				if (commissionYearComparison != 0) {
+					return commissionYearComparison;
+				}
+				return ship1.getName().compareTo(ship2.getName());
+			}
+	});
+	List<String> shipDescriptions = new ArrayList<>();
+	for (Spaceship ship : ships) {
+		shipDescriptions.add(ship.toString());
+	}
+	return shipDescriptions;
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
-
+		Map<String, Integer> instanceNumbers = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			String className = ship.getClass().getSimpleName();
+			instanceNumbers.put(className, instanceNumbers.getOrDefault(className, 0) + 1);
+		}
+		return instanceNumbers;
 	}
 
 
